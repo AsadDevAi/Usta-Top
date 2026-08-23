@@ -1,0 +1,210 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #f4f3f1;
+  --bg-elevated: #ffffff;
+  --text: #1e2124;
+  --text-muted: #55524d;
+  --border: #d8d4cd;
+  --accent: #c9791a;
+  --accent-text: #1e2124;
+  --danger: #b3392c;
+  --success: #3f7a45;
+  --shadow: 0 2px 0 rgba(30, 33, 36, 0.15);
+}
+
+:root:not([data-theme="light"]) {
+  --bg: #1e2124;
+  --bg-elevated: #2a2d31;
+  --text: #f1efe9;
+  --text-muted: #b7b2a8;
+  --border: #3d4045;
+  --accent: #f5a524;
+  --accent-text: #1e2124;
+  --danger: #e05d4a;
+  --success: #63b06b;
+  --shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="dark"] {
+  --bg: #1e2124;
+  --bg-elevated: #2a2d31;
+  --text: #f1efe9;
+  --text-muted: #b7b2a8;
+  --border: #3d4045;
+  --accent: #f5a524;
+  --accent-text: #1e2124;
+  --danger: #e05d4a;
+  --success: #63b06b;
+  --shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f3f1;
+  --bg-elevated: #ffffff;
+  --text: #1e2124;
+  --text-muted: #55524d;
+  --border: #d8d4cd;
+  --accent: #c9791a;
+  --accent-text: #1e2124;
+  --danger: #b3392c;
+  --success: #3f7a45;
+  --shadow: 0 2px 0 rgba(30, 33, 36, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Barlow", sans-serif;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.5rem;
+}
+
+p {
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.65rem 1.4rem;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.tag {
+  display: inline-block;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0 0.35rem 0.35rem 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input,
+.field textarea,
+.field select {
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.error-box {
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
